@@ -832,13 +832,14 @@
       '<label>来源名称（留空用域名）<input id="tc-source" type="text" placeholder="如 速读谷"></label>' +
       '<div class="tc-section-title">频率控制（防拦截）</div>' +
       '<div id="tc-presets">' +
+      '<button type="button" data-preset="slowest">超慢 10-15秒</button>' +
       '<button type="button" data-preset="safe">保守 3-5秒</button>' +
       '<button type="button" data-preset="slow">慢速 5-10秒</button>' +
       '<button type="button" data-preset="normal">标准 1-2秒</button>' +
       '<button type="button" data-preset="fast">快速 300ms</button>' +
       '</div>' +
       '<label>基础间隔 ms<input id="tc-delay" type="number" min="0" step="100"></label>' +
-      '<label>随机抖动 ms（5-10秒：间隔5000 + 抖动5000）<input id="tc-jitter" type="number" min="0" step="100"></label>' +
+      '<label>随机抖动 ms（10-15秒：间隔10000 + 抖动5000）<input id="tc-jitter" type="number" min="0" step="100"></label>' +
       '<label>每分钟最多请求数（0=不限）<input id="tc-rpm" type="number" min="0" step="5"></label>' +
       '<label>限流失败重试次数<input id="tc-retry" type="number" min="0" step="1"></label>' +
       '<label>重试基础退避 ms（每次翻倍）<input id="tc-retrydelay" type="number" min="500" step="500"></label>' +
@@ -917,6 +918,7 @@
       notify('设置已保存');
     };
     var PRESETS = {
+      slowest: { name: '超慢 10-15秒', delay: 10000, jitter: 5000, rpm: 0, retry: 4, retryDelay: 15000 },
       safe: { name: '保守 3-5秒', delay: 3000, jitter: 2000, rpm: 12, retry: 3, retryDelay: 10000 },
       slow: { name: '慢速 5-10秒', delay: 5000, jitter: 5000, rpm: 0, retry: 3, retryDelay: 10000 },
       normal: { name: '标准 1-2秒', delay: 1000, jitter: 1000, rpm: 30, retry: 2, retryDelay: 5000 },
