@@ -2,4 +2,7 @@
 *.txt
 *.exe
 
+# WorkBuddy 项目数据目录不纳入版本管理
+.workbuddy/
+
 # 纳入：TextCrawler.user.js（脚本本体）与 README.md（使用文档）
