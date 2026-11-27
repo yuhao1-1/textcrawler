@@ -1,0 +1,5 @@
+# 抓取产出与参考文本、本地程序不纳入版本管理
+*.txt
+*.exe
+
+# 纳入：TextCrawler.user.js（脚本本体）与 README.md（使用文档）
